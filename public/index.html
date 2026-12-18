@@ -1,11 +1,223 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akademikku | Data Akademik</title>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-	<h1>Halo, nama saya Rafi</h1>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <p class="brand-name">Akademikku</p>
+        <p class="brand-sub">Data mahasiswa, program studi, dan KRS</p>
+      </div>
+      <nav aria-label="Navigasi utama">
+        <a href="#mahasiswa">Mahasiswa</a>
+        <a href="#statistik">Statistik Prodi</a>
+        <a href="#prodi">Program Studi</a>
+        <a href="#krs">KRS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+    <section id="mahasiswa" class="panel" aria-labelledby="mahasiswa-title">
+      <div class="section-head">
+        <div>
+          <h1 id="mahasiswa-title"><span class="section-num">01</span> Mahasiswa</h1>
+          <p class="section-desc">Kelola data induk mahasiswa, termasuk pembaruan IPK.</p>
+        </div>
+        <button id="open-add" class="btn btn-primary" type="button">Tambah mahasiswa</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-field">
+          <label for="search-mahasiswa">Cari mahasiswa</label>
+          <input id="search-mahasiswa" type="search" placeholder="NIM, nama, atau prodi" autocomplete="off">
+        </div>
+        <span id="mahasiswa-count" class="count" aria-live="polite"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Daftar mahasiswa</caption>
+          <thead>
+            <tr>
+              <th scope="col">NIM</th>
+              <th scope="col">Nama</th>
+              <th scope="col">Program studi</th>
+              <th scope="col">Angkatan</th>
+              <th scope="col">IPK</th>
+              <th scope="col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="mahasiswa-body">
+            <tr><td colspan="6" class="state-cell">Memuat data mahasiswa...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="split">
+      <section id="statistik" class="panel" aria-labelledby="statistik-title">
+        <div class="section-head">
+          <div>
+            <h2 id="statistik-title"><span class="section-num">02</span> Statistik program studi</h2>
+            <p class="section-desc">Jumlah mahasiswa, rata-rata IPK, dan IPK tertinggi per program studi.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Statistik program studi</caption>
+            <thead>
+              <tr>
+                <th scope="col">Prodi</th>
+                <th scope="col">Mahasiswa</th>
+                <th scope="col">Rata-rata IPK</th>
+                <th scope="col">IPK tertinggi</th>
+              </tr>
+            </thead>
+            <tbody id="statistik-body">
+              <tr><td colspan="4" class="state-cell">Memuat statistik program studi...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="prodi" class="panel" aria-labelledby="prodi-title">
+        <div class="section-head">
+          <div>
+            <h2 id="prodi-title"><span class="section-num">03</span> Program studi</h2>
+            <p class="section-desc">Daftar program studi yang tersedia di Akademikku.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Daftar program studi</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kode</th>
+                <th scope="col">Nama program studi</th>
+              </tr>
+            </thead>
+            <tbody id="prodi-body">
+              <tr><td colspan="2" class="state-cell">Memuat program studi...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section id="krs" class="panel" aria-labelledby="krs-title">
+      <div class="section-head">
+        <div>
+          <h2 id="krs-title"><span class="section-num">04</span> KRS mahasiswa</h2>
+          <p class="section-desc">Daftar mata kuliah yang diambil mahasiswa beserta nilainya.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Daftar KRS mahasiswa</caption>
+          <thead>
+            <tr>
+              <th scope="col">NIM</th>
+              <th scope="col">Nama</th>
+              <th scope="col">Program studi</th>
+              <th scope="col">Kode MK</th>
+              <th scope="col">Mata kuliah</th>
+              <th scope="col">SKS</th>
+              <th scope="col">Nilai</th>
+            </tr>
+          </thead>
+          <tbody id="krs-body">
+            <tr><td colspan="7" class="state-cell">Memuat data KRS...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="add-dialog" class="dialog" aria-labelledby="add-title">
+    <form id="add-form" class="dialog-form">
+      <div class="dialog-head">
+        <h2 id="add-title">Tambah mahasiswa</h2>
+        <button type="button" class="btn btn-small" data-close aria-label="Tutup dialog tambah mahasiswa">Tutup</button>
+      </div>
+      <p id="add-error" class="form-error" role="alert" hidden></p>
+      <div class="form-grid">
+        <label>
+          NIM
+          <input name="nim" type="text" required maxlength="20" autocomplete="off" autofocus>
+        </label>
+        <label>
+          Nama lengkap
+          <input name="nama" type="text" required maxlength="100" autocomplete="off">
+        </label>
+        <label>
+          Program studi
+          <select name="kode_prodi" id="add-prodi" required disabled>
+            <option value="">Memuat prodi...</option>
+          </select>
+        </label>
+        <label>
+          Angkatan
+          <input name="angkatan" type="number" required min="1900" max="2100" step="1" inputmode="numeric">
+        </label>
+        <label>
+          IPK
+          <input name="ipk" type="number" required min="0" max="4" step="0.01" inputmode="decimal">
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-close>Batal</button>
+        <button type="submit" class="btn btn-primary" id="add-submit">Simpan mahasiswa</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="edit-dialog" class="dialog" aria-labelledby="edit-title">
+    <form id="edit-form" class="dialog-form">
+      <div class="dialog-head">
+        <h2 id="edit-title">Ubah IPK</h2>
+        <button type="button" class="btn btn-small" data-close aria-label="Tutup dialog ubah IPK">Tutup</button>
+      </div>
+      <p id="edit-context" class="dialog-context"></p>
+      <p id="edit-error" class="form-error" role="alert" hidden></p>
+      <label>
+        IPK baru
+        <input name="ipk" type="number" required min="0" max="4" step="0.01" inputmode="decimal">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-close>Batal</button>
+        <button type="submit" class="btn btn-primary" id="edit-submit">Simpan IPK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" class="dialog" aria-labelledby="delete-title">
+    <form id="delete-form" class="dialog-form">
+      <div class="dialog-head">
+        <h2 id="delete-title">Hapus mahasiswa</h2>
+        <button type="button" class="btn btn-small" data-close aria-label="Tutup dialog hapus mahasiswa">Tutup</button>
+      </div>
+      <p id="delete-context" class="dialog-context"></p>
+      <p id="delete-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-close autofocus>Batal</button>
+        <button type="submit" class="btn btn-danger" id="delete-submit">Hapus mahasiswa</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js" defer></script>
 </body>
 </html>
