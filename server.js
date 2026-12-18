@@ -236,6 +236,10 @@ app.get('/api/test-api', async (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, "127.0.0.1", () => {
-  console.log(`http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, "127.0.0.1", () => {
+    console.log(`http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
